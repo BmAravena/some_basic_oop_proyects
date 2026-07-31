@@ -28,7 +28,7 @@ def options():
 
 # Inputs
 def input_option() -> str:
-    option = input("select an opction(1-6)")
+    option = input("select an opction(1-6): ")
     return option
 
 def input_id() -> int:
@@ -41,39 +41,78 @@ def input_id() -> int:
 
 def input_stock() -> int:
     try:
-        stock = int(input("Enter the product new stock"))
+        stock = int(input("Enter the product new stock: "))
         return stock
     except ValueError:
         print("Invalid input. Please enter a valid integer.")
         return input_stock()
 
+
 # Main functions
-def search_product_by_id():
+def search_product_by_id() -> None:
     id = input_id()
     for product in inventary:
         if product["id"] == id:
-            return product
+            print(f"Product found: {product}")
 
 
-def update_stock():
+def update_stock() -> None:
     id = input_id()
     for product in inventary:
         if product["id"] == id:
             new_stock = int(input("Enter the new stock value: "))
             product["stock"] = new_stock
-            return product
+            print(f"Stock updated for product ID {id}: {product}")
 
 
-def add_product():
+def add_product() -> None:
     id = input_id()
     name = input("Enter the product name: ")
     stock = input_stock()
     new_product = {"id": id, "nombre": name, "stock": stock}
     inventary.append(new_product)
-    return new_product
+    print(f"Product added: {new_product}")
+    
+
+def delete_product_by_id() -> None:
+    id = input_id()
+    for i, product in enumerate(inventary):
+        if product["id"] == id:
+            del inventary[i]
+            print(f"Product with ID {id} has been deleted.")
+
+ 
+def list_products_in_stock() -> None:
+    products_in_stock = [product for product in inventary if product["stock"] > 0]
+    print("Products in stock:")
+    for product in products_in_stock:
+        print(f" - {product['nombre']} (ID: {product['id']}, Stock: {product['stock']})")
 
 
+# Main
 def main():
-    options()
-    option = input_option()
+    while True:
+        options()
+        option = input_option()
+        match option:
+            case '1':
+                search_product_by_id()
+            case '2':
+                update_stock()
+            case '3':
+                add_product()
+            case '4':
+                delete_product_by_id()
+            case '5':
+                list_products_in_stock()
+            case '6':
+                print("Exiting the program.")
+                break
+            case _:
+                print("Invalid option, please try again.")
+
+            
+# Call main function
+if __name__ == "__main__":
+    main()
 
