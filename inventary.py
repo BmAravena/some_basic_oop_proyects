@@ -56,6 +56,14 @@ def search_product_by_id() -> None:
             print(f"Product found: {product}")
 
 
+# Return True if products ID already exits, otherwise return False
+def search_product_bool(id: int) -> bool:
+    for product in inventary:
+        if product["id"] == id:
+            return True
+    return False
+
+
 def update_stock() -> None:
     id = input_id()
     for product in inventary:
@@ -67,6 +75,10 @@ def update_stock() -> None:
 
 def add_product() -> None:
     id = input_id()
+    if search_product_bool(id):
+        print(f"Product with ID {id} already exists. Try again with other ID")
+        return
+    
     name = input("Enter the product name: ")
     stock = input_stock()
     new_product = {"id": id, "nombre": name, "stock": stock}
