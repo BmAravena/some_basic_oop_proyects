@@ -32,21 +32,18 @@ def input_option() -> str:
     return option
 
 def input_id() -> int:
-    try: 
-        id = int(input("Enter the product ID: "))
-        return id
-    except ValueError:
-        print("Invalid input. Please enter a valid integer.")
-        return input_id()
+    while True:
+        try:
+            return int(input("Enter the product ID: "))
+        except ValueError:
+            print("Invalid input. Please enter a valid integer.")
 
 def input_stock() -> int:
-    try:
-        stock = int(input("Enter the product new stock: "))
-        return stock
-    except ValueError:
-        print("Invalid input. Please enter a valid integer.")
-        return input_stock()
-
+    while True:
+        try:
+            return int(input("Enter the product new stock: "))
+        except ValueError:
+            print("Invalid input. Please enter a valid integer.")
 
 # Main functions
 def search_product_by_id() -> None:
@@ -54,6 +51,8 @@ def search_product_by_id() -> None:
     for product in inventary:
         if product["id"] == id:
             print(f"Product found: {product}")
+
+    print(f"Product with ID {id} not found.")
 
 
 # Return True if products ID already exits, otherwise return False
@@ -69,7 +68,7 @@ def update_stock() -> None:
     for product in inventary:
         if product["id"] == id:
             new_stock = int(input("Enter the new stock value: "))
-            product["stock"] = new_stock
+            product["stock"] = input_stock()
             print(f"Stock updated for product ID {id}: {product}")
 
 
